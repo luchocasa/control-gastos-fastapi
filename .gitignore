@@ -1,0 +1,5 @@
+backend/venv/
+backend/gastos.db
+backend/tareas.db
+__pycache__/
+.DS_Store 

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Control de Gastos Personales</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Control de Gastos</h1>
+        
+        <div class="input-group-vertical">
+            <input type="text" id="descInput" placeholder="¿En qué gastaste? Ej. Almuerzo">
+            <input type="number" id="amountInput" placeholder="Monto ($)" step="0.01">
+            
+            <select id="categoryInput">
+                <option value="Comida">Comida</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Entretenimiento">Entretenimiento</option>
+                <option value="Servicios">Servicios / Cuentas</option>
+                <option value="Otros">Otros</option>
+            </select>
+            
+            <button onclick="addExpense()">Registrar Gasto</button>
+        </div>
+
+        <div class="total-card">
+            Total Gastado: <span id="totalAmount">$0.00</span>
+        </div>
+        <div class="toolbar">
+            <select id="filterCategory" onchange="filterExpenses()">
+                <option value="Todos">Todas las categorías</option>
+                <option value="Comida">Comida</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Entretenimiento">Entretenimiento</option>
+                <option value="Servicios">Servicios / Cuentas</option>
+                <option value="Otros">Otros</option>
+            </select>
+            
+            <button onclick="exportExcel()" class="btn-excel">📊 Exportar Excel</button>
+        </div>
+
+        <ul id="expenseList"></ul>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
